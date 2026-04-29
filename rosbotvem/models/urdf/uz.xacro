@@ -1,0 +1,165 @@
+<?xml version="1.0" ?>
+<robot name="uz" xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+<xacro:include filename="$(find rosbot)/models/urdf/materials.xacro" />
+<xacro:include filename="$(find rosbot)/models/urdf/uz.ros2control" />
+<xacro:include filename="$(find rosbot)/models/urdf/uz.gazebo" />
+<link name="base_link">
+  <inertial>
+    <origin xyz="0.0019165876153839656 1.0340068707295768e-08 0.07624174591211783" rpy="0 0 0"/>
+    <mass value="5.280794815195003"/>
+    <inertia ixx="0.021581" iyy="0.021545" izz="0.020609" ixy="0.0" iyz="0.0" ixz="0.000115"/>
+  </inertial>
+  <visual>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)models/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)models/meshes/base_link.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="right_wheel_1">
+  <inertial>
+    <origin xyz="-1.366962099069724e-15 0.012499999999999983 0.0" rpy="0 0 0"/>
+    <mass value="0.7088640576174795"/>
+    <inertia ixx="0.000243" iyy="0.000412" izz="0.000243" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0475 0.125 -0.023" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)/models/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0475 0.125 -0.023" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)/models/meshes/right_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="left_wheel_1">
+  <inertial>
+    <origin xyz="-1.429412144204889e-15 -0.012499999999999997 0.0" rpy="0 0 0"/>
+    <mass value="0.7088640576174795"/>
+    <inertia ixx="0.000243" iyy="0.000412" izz="0.000243" ixy="0.0" iyz="0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0475 -0.125 -0.023" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)/models/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0475 -0.125 -0.023" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)/models/meshes/left_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="rightcaster_wheel_1">
+  <inertial>
+    <origin xyz="8.484743369008285e-08 1.2503796083598862e-05 -0.008822286121720896" rpy="0 0 0"/>
+    <mass value="0.018841324639539688"/>
+    <inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.073 0.0375 -0.007" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)/models/meshes/rightcaster_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.073 0.0375 -0.007" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)/models/meshes/rightcaster_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="leftcaster_wheel_1">
+  <inertial>
+    <origin xyz="8.484743367620506e-08 1.2503796083473961e-05 -0.0088222861217209" rpy="0 0 0"/>
+    <mass value="0.018841324639539688"/>
+    <inertia ixx="1e-06" iyy="1e-06" izz="1e-06" ixy="-0.0" iyz="-0.0" ixz="-0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="-0.0655 -0.0375 -0.007" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)/models/meshes/leftcaster_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="-0.0655 -0.0375 -0.007" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)/models/meshes/leftcaster_wheel_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<link name="lidar_1">
+  <inertial>
+    <origin xyz="0.0 5.9081868368592146e-18 0.012500000000000011" rpy="0 0 0"/>
+    <mass value="0.7552585088770709"/>
+    <inertia ixx="0.000271" iyy="0.000271" izz="0.000463" ixy="0.0" iyz="0.0" ixz="0.0"/>
+  </inertial>
+  <visual>
+    <origin xyz="0.0 -0.0 -0.132" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)/models/meshes/lidar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+    <material name="silver"/>
+  </visual>
+  <collision>
+    <origin xyz="0.0 -0.0 -0.132" rpy="0 0 0"/>
+    <geometry>
+      <mesh filename="file://$(find rosbot)/models/meshes/lidar_1.stl" scale="0.001 0.001 0.001"/>
+    </geometry>
+  </collision>
+</link>
+
+<joint name="Revolute 1" type="continuous">
+  <origin xyz="-0.0475 -0.125 0.023" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="right_wheel_1"/>
+  <axis xyz="0.0 -1.0 0.0"/>
+</joint>
+
+<joint name="Revolute 2" type="continuous">
+  <origin xyz="-0.0475 0.125 0.023" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="left_wheel_1"/>
+  <axis xyz="0.0 1.0 0.0"/>
+</joint>
+
+<joint name="Rigid 3" type="fixed">
+  <origin xyz="0.073 -0.0375 0.007" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="rightcaster_wheel_1"/>
+</joint>
+
+<joint name="Rigid 4" type="fixed">
+  <origin xyz="0.0655 0.0375 0.007" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="leftcaster_wheel_1"/>
+</joint>
+
+<joint name="Rigid 5" type="fixed">
+  <origin xyz="0.0 0.0 0.132" rpy="0 0 0"/>
+  <parent link="base_link"/>
+  <child link="lidar_1"/>
+</joint>
+
+</robot>
